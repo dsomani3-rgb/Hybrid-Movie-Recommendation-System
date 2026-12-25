@@ -82,6 +82,13 @@ learning engineering, recommendation systems,
 experimental design, data visualization, and
 LLM-powered application development.
 
+## 📸 Project Showcase
+
+| Resource | Description |
+|---|---|
+| [📊 Experimental Visualizations](docs/VISUALIZATIONS.md) | Model performance, training curves, ranking analysis, and dataset exploration |
+| [🎬 Application Screenshots](docs/SCREENSHOTS.md) | Interactive Streamlit application showcase |
+
 ## 🤝 Project Attribution
 
 This repository is a personal portfolio fork of a
