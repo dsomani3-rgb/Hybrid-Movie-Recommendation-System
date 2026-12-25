@@ -62,6 +62,15 @@ and zero-shot LLM reranking using MovieLens 100K.
 - JSON validation and fallback mechanisms
 - Automated testing and reproducible experiments
 
+## 📚 Project Resources
+
+| Resource | Description |
+|---|---|
+| 📄 [Research Report](docs/PROJECT_REPORT.pdf) | Complete research methodology, architecture, experimental results, and limitations |
+| 📊 [Experimental Visualizations](docs/VISUALIZATIONS.md) | Model performance, training curves, and ranking analysis |
+| 🎬 [Application Showcase](docs/SCREENSHOTS.md) | Interactive Streamlit application and recommendation demonstrations |
+| 💻 [Original Repository](https://github.com/sarrrthakkk/movie-recommendation-system) | Original collaborative implementation and contribution history |
+
 ## 👩‍💻 My Contributions
 
 **Dhanashree Nilesh Somani**  
@@ -81,13 +90,6 @@ This project strengthened my experience in machine
 learning engineering, recommendation systems,
 experimental design, data visualization, and
 LLM-powered application development.
-
-## 📸 Project Showcase
-
-| Resource | Description |
-|---|---|
-| [📊 Experimental Visualizations](docs/VISUALIZATIONS.md) | Model performance, training curves, ranking analysis, and dataset exploration |
-| [🎬 Application Screenshots](docs/SCREENSHOTS.md) | Interactive Streamlit application showcase |
 
 ## 🤝 Project Attribution
 
