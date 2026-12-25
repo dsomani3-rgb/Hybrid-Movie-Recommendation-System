@@ -66,7 +66,7 @@ and zero-shot LLM reranking using MovieLens 100K.
 
 | Resource | Description |
 |---|---|
-| 📄 [Research Report](docs/PROJECT_REPORT.pdf) | Complete research methodology, architecture, experimental results, and limitations |
+| 📄 [Research Report](docs/ProjectReport.PDF) | Complete research methodology, architecture, experimental results, and limitations |
 | 📊 [Experimental Visualizations](docs/VISUALIZATIONS.md) | Model performance, training curves, and ranking analysis |
 | 🎬 [Application Showcase](docs/SCREENSHOTS.md) | Interactive Streamlit application and recommendation demonstrations |
 | 💻 [Original Repository](https://github.com/sarrrthakkk/movie-recommendation-system) | Original collaborative implementation and contribution history |
