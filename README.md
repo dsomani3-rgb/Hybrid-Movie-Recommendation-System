@@ -1,14 +1,102 @@
 # Hybrid Movie Recommendation Using Matrix Factorization and LLM Reranking
 
-## Team FA26-Group14-Project8
+> Beyond recommendations — intelligent ranking,
+> personalized discovery, and explainable AI.
 
-| Member             | Email            |
-| ------------------ | ---------------- |
-| Sarthak Mishra     | smish147@asu.edu |
-| Siddanagouda Patil | spati193@asu.edu |
-| Travis Andring     | tandring@asu.edu |
-| Shashwat Dwivedi   | sdwive18@asu.edu |
-| Dhanashree Somani  | dsomani3@asu.edu |
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![LLM](https://img.shields.io/badge/LLM-Gemma-4285F4?style=for-the-badge)
+
+## 🚀 Project Overview
+
+Have you ever spent more time searching for a movie
+than actually watching one?
+
+This project explores a two-stage recommendation
+architecture combining traditional machine learning
+with large language models to improve personalized
+movie discovery and recommendation explainability.
+
+Developed collaboratively at Arizona State University,
+the system evaluates classical recommendation models
+and zero-shot LLM reranking using MovieLens 100K.
+
+## 🏆 Research Highlights
+
+| Metric | Reported Result |
+|---|---:|
+| NDCG@10 improvement | +39.2% |
+| NDCG@5 improvement | +110% |
+| Mean reciprocal rank improvement | +61% |
+| Catalog coverage improvement | +29.0% |
+| Recommendation novelty improvement | +13.8% |
+| Popularity reduction | 13.3% |
+| Grounded explanation audit pass rate | 98% |
+| Live experimental API calls | 629 |
+| Final reranking fallback rate | 0% |
+
+> Results are based on the team's recorded experiments.
+> The paired 95% bootstrap confidence interval for
+> NDCG@10 includes zero, so the observed improvement
+> is not statistically conclusive.
+
+## ✨ Key Features
+
+- PyTorch-based biased matrix factorization
+- Collaborative and content-based filtering
+- Validation-tuned hybrid recommendation engine
+- Zero-shot LLM candidate reranking
+- History-grounded recommendation explanations
+- TMDB metadata enrichment
+- Cold-start recommendation support
+- Interactive Streamlit application
+- Ranking and beyond-accuracy evaluation
+- Bootstrap confidence interval estimation
+- SQLite-based LLM response caching
+- API rate limiting and request budgeting
+- JSON validation and fallback mechanisms
+- Automated testing and reproducible experiments
+
+## 👩‍💻 My Contributions
+
+**Dhanashree Nilesh Somani**  
+MS Computer Science | Arizona State University
+
+My primary contributions to this collaborative
+research project included:
+
+- Ranking and recommendation evaluation metrics
+- Experimental data visualization
+- Streamlit demonstration interface
+- Comparative model performance analysis
+- Research evaluation and results documentation
+- Leadership and coordination during Week 4
+
+This project strengthened my experience in machine
+learning engineering, recommendation systems,
+experimental design, data visualization, and
+LLM-powered application development.
+
+## 🤝 Project Attribution
+
+This repository is a personal portfolio fork of a
+collaborative academic research project.
+
+[Original Team Repository](https://github.com/sarrrthakkk/movie-recommendation-system)
+
+The original team's implementation, research
+documentation, and contribution history are preserved.
+
+---
+
+## 📚 Detailed Technical Documentation
+
+
 
 ## Repository Structure
 
