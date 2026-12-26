@@ -1,6 +1,11 @@
-## 🚀 Independent Post-Project Enhancements — CineAI
+### 🚀 Independent Engineering Enhancements
 
-Following the completion of the original collaborative research project, I independently redesigned and enhanced the Streamlit application into **CineAI**, a cinematic, research-driven movie discovery experience.
+Independently transformed the original collaborative research
+prototype into CineAI — a cinematic movie discovery application
+with dynamic movie posters, explainable AI, modular UI components,
+and an integrated research analytics dashboard.
+
+[Explore My Independent UI & Engineering Enhancements](docs/UI_ENHANCEMENTS.md)
 
 ### ✨ From Research Prototype to Interactive Application
 
