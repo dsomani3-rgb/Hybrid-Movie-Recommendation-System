@@ -62,14 +62,32 @@ and zero-shot LLM reranking using MovieLens 100K.
 - JSON validation and fallback mechanisms
 - Automated testing and reproducible experiments
 
+
+## 🎬 CineAI — Interactive Application
+
+Experience a cinematic movie discovery interface powered by
+machine learning and explainable AI, featuring:
+
+- 🍿 Personalized movie recommendations
+- 🎞️ Real movie posters powered by TMDB
+- ⭐ Cold-start recommendations for new users
+- 🧠 Explainable AI and optional LLM reranking
+- 📊 Research and analytics dashboard
+
+[![Explore Application](https://img.shields.io/badge/Explore-Application%20Showcase-E50914?style=for-the-badge)](docs/SCREENSHOTS.md)
+[![Research Visualizations](https://img.shields.io/badge/View-Research%20Visualizations-2563EB?style=for-the-badge)](docs/VISUALIZATIONS.md)
+[![Project Report](https://img.shields.io/badge/Read-Project%20Report-059669?style=for-the-badge)](docs/ProjectReport.PDF)
+
+
 ## 📚 Project Resources
 
 | Resource | Description |
 |---|---|
-| 📄 [Research Report](docs/PROJECT_REPORT.pdf) | Complete research methodology, architecture, experimental results, and limitations |
+| 📄 [Research Report](docs/ProjectReport.PDF) | Research methodology, architecture, experimental results, and limitations |
 | 📊 [Experimental Visualizations](docs/VISUALIZATIONS.md) | Model performance, training curves, and ranking analysis |
-| 🎬 [Application Showcase](docs/SCREENSHOTS.md) | Interactive Streamlit application and recommendation demonstrations |
-| 💻 [Original Repository](https://github.com/sarrrthakkk/movie-recommendation-system) | Original collaborative implementation and contribution history |
+| 🎬 [Application Showcase](docs/SCREENSHOTS.md) | Cinematic interface, personalized recommendations, and application demonstrations |
+| 💻 [Original Repository](https://github.com/sarrrthakkk/movie-recommendation-system) | Original collaborative implementation and team contribution history |
+
 
 ## 👩‍💻 My Contributions
 
