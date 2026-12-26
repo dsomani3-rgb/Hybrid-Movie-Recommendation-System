@@ -15,6 +15,14 @@ sys.path.insert(0, str(ROOT / "src"))
 import pandas as pd
 import streamlit as st
 
+from styles import (
+    apply_cinematic_theme,
+    render_hero,
+    render_dataset_metrics,
+    render_movie_cards,
+)
+from dashboard import render_research_dashboard
+
 from movie_recommender.config import AppConfig
 from movie_recommender.demo import (
     explain_recommendations,
@@ -32,9 +40,18 @@ from movie_recommender.llm.client import (
 )
 from movie_recommender.utils import project_root
 
-st.set_page_config(page_title="Hybrid Movie Recommender", layout="wide")
-st.title("Hybrid Movie Recommender")
-st.caption("Matrix factorization, genre content, and optional LLM reranking on MovieLens 100K.")
+st.set_page_config(
+    page_title="CineAI | Intelligent Movie Discovery",
+    page_icon="🎬",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+apply_cinematic_theme()
+render_hero()
+render_dataset_metrics()
+
+st.divider()
 
 
 @st.cache_resource
@@ -53,9 +70,20 @@ except FileNotFoundError as exc:
 if bundle.smoke:
     st.info("Loaded artifacts came from a smoke training run, not the full epoch budget.")
 
+st.sidebar.markdown("## 🎬 CineAI")
+
+page = st.sidebar.radio(
+    "Navigation",
+    ["🍿 Movie Discovery", "📊 Research & Analytics"],
+)
+
+st.sidebar.divider()
+
+if page == "📊 Research & Analytics":
+    render_research_dashboard()
+    st.stop()
+
 credentials = llm_credentials()
-if credentials is None:
-    st.warning("LLM_API_KEY or LLM_BASE_URL is missing. LLM reranking is disabled and the other methods still work.")
 
 mode = st.sidebar.radio("User", ["New user (cold start)", "Existing MovieLens user"])
 method = st.sidebar.selectbox(
@@ -68,10 +96,28 @@ method = st.sidebar.selectbox(
         "hybrid_llm": "Hybrid plus LLM reranking",
     }[name],
 )
+
 top_k = st.sidebar.slider("How many recommendations", 5, 20, 10)
 use_mock = st.sidebar.checkbox("Use mock LLM (no API call)", value=True)
 confirm_live = st.sidebar.checkbox("I confirm a live API call", value=False)
 explain = st.sidebar.checkbox("Add explanations", value=True)
+
+st.sidebar.divider()
+st.sidebar.markdown("### 🤖 AI Engine Status")
+
+if use_mock:
+    st.sidebar.success("Mock LLM mode")
+    st.sidebar.caption("Offline demonstration. No external API calls.")
+elif credentials is None:
+    st.sidebar.warning("Live LLM unavailable")
+    st.sidebar.caption("API credentials are not configured.")
+elif method != "hybrid_llm":
+    st.sidebar.info("Live reranking not selected")
+elif not confirm_live:
+    st.sidebar.info("Live LLM awaiting confirmation")
+else:
+    st.sidebar.success("Live LLM configured and confirmed")
+
 
 
 def build_gateway(live: bool):
@@ -110,36 +156,54 @@ def build_gateway(live: bool):
     )
 
 
+
 def show_recommendations(rows, warnings, summary, heading):
     """Render one recommendation result. Return whether any rows were shown."""
+
     st.subheader(heading)
+
     for message in warnings:
         st.warning(message)
+
     if summary:
         st.write(summary)
+
     if not rows:
         return False
+
     if rows[0]["cold_start"]:
-        st.info("These are cold-start recommendations. The matrix-factorization column is empty on purpose.")
+        st.info(
+            "These are cold-start recommendations. "
+            "Matrix factorization scores are unavailable for new users."
+        )
+
+    # Cinematic recommendation cards
+    render_movie_cards(rows)
+
+    # Detailed technical scores
     frame = pd.DataFrame(rows)
-    st.dataframe(
-        frame[
-            [
-                "rank",
-                "movie_id",
-                "title",
-                "year",
-                "genres",
-                "score",
-                "mf_score",
-                "content_score",
-                "popularity_score",
-                "hybrid_score",
-            ]
-        ],
-        hide_index=True,
-    )
+
+    with st.expander("📊 View detailed model scores", expanded=False):
+        st.dataframe(
+            frame[
+                [
+                    "rank",
+                    "movie_id",
+                    "title",
+                    "year",
+                    "genres",
+                    "score",
+                    "mf_score",
+                    "content_score",
+                    "popularity_score",
+                    "hybrid_score",
+                ]
+            ],
+            hide_index=True,
+        )
+
     return True
+
 
 
 if mode.startswith("New"):
@@ -227,8 +291,26 @@ if st.button("Generate recommendations"):
                 explanations = explain_recommendations(bundle, history, rows, explanation_gateway)
         else:
             explanations = explain_recommendations(bundle, history, rows, explanation_gateway)
-        st.subheader("Explanations")
+        st.subheader("💡 Why these movies?")
+
         if explanation_gateway is None:
-            st.caption("Deterministic template explanations, because the LLM was not called.")
+            st.caption("Deterministic template explanations.")
+        elif use_mock:
+            st.caption("Mock explanations for offline demonstration.")
+        else:
+            st.caption("Live LLM explanation mode.")
+
+        movie_titles = {
+            int(row["movie_id"]): row["title"]
+            for row in rows
+        }
+
         for item in explanations:
-            st.write(f"**Movie {item['movie_id']}.** {item['explanation']}")
+            movie_id = int(item["movie_id"])
+            title = movie_titles.get(
+                movie_id, f"Movie {movie_id}"
+            )
+
+            with st.container(border=True):
+                st.markdown(f"**🎬 {title}**")
+                st.write(item["explanation"])
