@@ -83,7 +83,7 @@ machine learning and explainable AI, featuring:
 
 | Resource | Description |
 |---|---|
-| 📄 [Research Report](docs/ProjectReport.PDF) | Research methodology, architecture, experimental results, and limitations |
+| 📄 [Research Report](docs/ProjectReport.PDF) | Complete research methodology, architecture, experimental results, and limitations |
 | 📊 [Experimental Visualizations](docs/VISUALIZATIONS.md) | Model performance, training curves, and ranking analysis |
 | 🎬 [Application Showcase](docs/SCREENSHOTS.md) | Cinematic interface, personalized recommendations, and application demonstrations |
 | 💻 [Original Repository](https://github.com/sarrrthakkk/movie-recommendation-system) | Original collaborative implementation and team contribution history |
